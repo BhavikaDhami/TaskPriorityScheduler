@@ -186,4 +186,9 @@ def get_scheduler(algorithm: str, tasks: List[Task], **kwargs) -> TaskScheduler:
     }
     
     scheduler_class = schedulers.get(algorithm, PriorityScheduler)
-    return scheduler_class(tasks, **kwargs)
+    
+    # Only pass quantum parameter to RoundRobinScheduler
+    if algorithm == 'round_robin' and 'quantum' in kwargs:
+        return scheduler_class(tasks, quantum=kwargs['quantum'])
+    else:
+        return scheduler_class(tasks)

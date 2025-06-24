@@ -24,7 +24,7 @@ class GanttChart {
                         position: 'bottom',
                         title: {
                             display: true,
-                            text: 'Time Units'
+                            text: 'Hours'
                         },
                         grid: {
                             display: true,
@@ -123,7 +123,7 @@ class GanttChart {
                     <strong>Algorithm:</strong> ${ganttData.algorithm}
                 </div>
                 <div class="col-md-3">
-                    <strong>Total Time:</strong> ${ganttData.total_time} units
+                    <strong>Total Time:</strong> ${ganttData.total_time} hrs
                 </div>
                 <div class="col-md-3">
                     <strong>Tasks:</strong> ${ganttData.labels.length}

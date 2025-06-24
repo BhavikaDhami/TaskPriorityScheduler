@@ -52,7 +52,7 @@ class TaskSchedulerApp {
             name: document.getElementById('task-name').value,
             priority: parseInt(document.getElementById('task-priority').value),
             duration: parseInt(document.getElementById('task-duration').value),
-            arrival_time: parseInt(document.getElementById('task-arrival').value)
+            arrival_time: 0
         };
 
         try {
@@ -128,8 +128,7 @@ class TaskSchedulerApp {
                             <h6 class="card-title mb-1">${this.escapeHtml(task.name)}</h6>
                             <small class="text-muted">
                                 Priority: ${task.priority} | 
-                                Duration: ${task.duration} | 
-                                Arrival: ${task.arrival_time}
+                                Duration: ${task.duration} hrs
                             </small>
                         </div>
                         <div class="d-flex align-items-center gap-2">
@@ -172,7 +171,6 @@ class TaskSchedulerApp {
         document.getElementById('edit-task-name').value = task.name;
         document.getElementById('edit-task-priority').value = task.priority;
         document.getElementById('edit-task-duration').value = task.duration;
-        document.getElementById('edit-task-arrival').value = task.arrival_time;
 
         const modal = new bootstrap.Modal(document.getElementById('task-modal'));
         modal.show();
@@ -184,7 +182,7 @@ class TaskSchedulerApp {
             name: document.getElementById('edit-task-name').value,
             priority: parseInt(document.getElementById('edit-task-priority').value),
             duration: parseInt(document.getElementById('edit-task-duration').value),
-            arrival_time: parseInt(document.getElementById('edit-task-arrival').value)
+            arrival_time: 0
         };
 
         try {
