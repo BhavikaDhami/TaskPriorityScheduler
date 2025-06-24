@@ -29,13 +29,20 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
 # Initialize the app with the extension
 db.init_app(app)
 
-with app.app_context():
-    # Import models and routes
+def create_app():
+    """Application factory function"""
+    # Import models and routes after app initialization
     import models
     import routes
     
-    # Create all tables
-    db.create_all()
+    with app.app_context():
+        # Create all tables
+        db.create_all()
+    
+    return app
+
+# Create the application
+create_app()
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
