@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <!-- Task Management Panel -->
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-plus-circle me-2"></i>
+                    Add New Task
+                </h5>
+            </div>
+            <div class="card-body">
+                <form id="task-form">
+                    <div class="mb-3">
+                        <label for="task-name" class="form-label">Task Name</label>
+                        <input type="text" class="form-control" id="task-name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="task-priority" class="form-label">Priority</label>
+                        <select class="form-select" id="task-priority">
+                            <option value="1">1 - Highest</option>
+                            <option value="2">2 - High</option>
+                            <option value="3" selected>3 - Medium</option>
+                            <option value="4">4 - Low</option>
+                            <option value="5">5 - Lowest</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="task-duration" class="form-label">Duration (time units)</label>
+                        <input type="number" class="form-control" id="task-duration" min="1" value="1" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="task-arrival" class="form-label">Arrival Time</label>
+                        <input type="number" class="form-control" id="task-arrival" min="0" value="0">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-plus me-1"></i>
+                        Add Task
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Task List -->
+        <div class="card mt-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-list me-2"></i>
+                    Task List
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-secondary" onclick="refreshTasks()">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button class="btn btn-outline-warning" onclick="resetTasks()">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="task-list">
+                    <!-- Tasks will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scheduling & Visualization Panel -->
+    <div class="col-lg-8">
+        <!-- Algorithm Selection -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-cogs me-2"></i>
+                    Scheduling Algorithms
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="btn-group w-100" role="group" id="algorithm-buttons">
+                            <input type="radio" class="btn-check" name="algorithm" id="priority-algo" value="priority" checked>
+                            <label class="btn btn-outline-primary" for="priority-algo">Priority</label>
+                            
+                            <input type="radio" class="btn-check" name="algorithm" id="fcfs-algo" value="fcfs">
+                            <label class="btn btn-outline-primary" for="fcfs-algo">FCFS</label>
+                            
+                            <input type="radio" class="btn-check" name="algorithm" id="sjf-algo" value="sjf">
+                            <label class="btn btn-outline-primary" for="sjf-algo">SJF</label>
+                            
+                            <input type="radio" class="btn-check" name="algorithm" id="rr-algo" value="round_robin">
+                            <label class="btn btn-outline-primary" for="rr-algo">Round Robin</label>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="input-group">
+                            <span class="input-group-text">Quantum</span>
+                            <input type="number" class="form-control" id="quantum-input" value="2" min="1">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <div class="btn-group">
+                        <button class="btn btn-success" onclick="generateSchedule()">
+                            <i class="fas fa-chart-gantt me-1"></i>
+                            Generate Schedule
+                        </button>
+                        <button class="btn btn-info" onclick="executeNextTask()">
+                            <i class="fas fa-play me-1"></i>
+                            Execute Next
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gantt Chart -->
+        <div class="card mt-4">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Gantt Chart Visualization
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-secondary" onclick="exportChart()">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="gantt-chart"></canvas>
+                </div>
+                <div id="chart-info" class="mt-3 text-center text-muted">
+                    Select an algorithm and click "Generate Schedule" to view the Gantt chart
+                </div>
+            </div>
+        </div>
+
+        <!-- Algorithm Comparison -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-balance-scale me-2"></i>
+                    Algorithm Comparison
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row" id="comparison-metrics">
+                    <!-- Comparison metrics will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task Modal -->
+<div class="modal fade" id="task-modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Task</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-task-form">
+                    <input type="hidden" id="edit-task-id">
+                    <div class="mb-3">
+                        <label for="edit-task-name" class="form-label">Task Name</label>
+                        <input type="text" class="form-control" id="edit-task-name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-task-priority" class="form-label">Priority</label>
+                        <select class="form-select" id="edit-task-priority">
+                            <option value="1">1 - Highest</option>
+                            <option value="2">2 - High</option>
+                            <option value="3">3 - Medium</option>
+                            <option value="4">4 - Low</option>
+                            <option value="5">5 - Lowest</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-task-duration" class="form-label">Duration (time units)</label>
+                        <input type="number" class="form-control" id="edit-task-duration" min="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit-task-arrival" class="form-label">Arrival Time</label>
+                        <input type="number" class="form-control" id="edit-task-arrival" min="0">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="updateTask()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
