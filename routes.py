@@ -7,8 +7,7 @@ import logging
 @app.route('/')
 def index():
     """Main page with task management interface"""
-    tasks = Task.query.filter_by(status=TaskStatus.PENDING).order_by(Task.priority, Task.created_at).all()
-    return render_template('index.html', tasks=tasks)
+    return render_template('index.html')
 
 @app.route('/api/tasks', methods=['GET'])
 def get_tasks():

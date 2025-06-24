@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Task Scheduling System{% endblock %}</title>
+    <title>{% block title %}PriorityPilot{% endblock %}</title>
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
@@ -24,7 +24,7 @@
         <div class="container">
             <a class="navbar-brand" href="{{ url_for('index') }}">
                 <i class="fas fa-tasks me-2"></i>
-                Task Scheduler
+                PriorityPilot
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -54,15 +54,9 @@
     <footer class="bg-dark text-light mt-5 py-4">
         <div class="container">
             <div class="row">
-                <div class="col-md-6">
-                    <h5>Task Scheduling System</h5>
+                <div class="col-md-12 text-center">
+                    <h5>PriorityPilot</h5>
                     <p class="text-muted">Advanced task scheduling with multiple algorithms and Gantt chart visualization.</p>
-                </div>
-                <div class="col-md-6 text-md-end">
-                    <p class="text-muted">
-                        <i class="fas fa-code me-1"></i>
-                        Built with Flask & Chart.js
-                    </p>
                 </div>
             </div>
         </div>

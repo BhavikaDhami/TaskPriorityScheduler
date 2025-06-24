@@ -31,13 +31,14 @@ class TaskSchedulerApp {
             radio.addEventListener('change', (e) => {
                 this.currentAlgorithm = e.target.value;
                 this.updateQuantumVisibility();
+                this.renderTaskList(); // Re-render task list based on selected algorithm
             });
         });
 
         // Quantum input visibility
         document.getElementById('quantum-input').addEventListener('change', () => {
             if (this.currentAlgorithm === 'round_robin') {
-                this.generateSchedule();
+                generateSchedule();
             }
         });
     }
@@ -111,14 +112,55 @@ class TaskSchedulerApp {
             return;
         }
 
-        // Sort tasks by priority for display
-        const sortedTasks = [...this.tasks].sort((a, b) => {
-            if (a.status !== b.status) {
-                const statusOrder = { 'pending': 0, 'executing': 1, 'completed': 2 };
-                return statusOrder[a.status] - statusOrder[b.status];
-            }
-            return a.priority - b.priority;
-        });
+        // Sort tasks based on current algorithm
+        let sortedTasks = [...this.tasks];
+        
+        switch(this.currentAlgorithm) {
+            case 'priority':
+                sortedTasks.sort((a, b) => {
+                    if (a.status !== b.status) {
+                        const statusOrder = { 'pending': 0, 'executing': 1, 'completed': 2 };
+                        return statusOrder[a.status] - statusOrder[b.status];
+                    }
+                    return a.priority - b.priority;
+                });
+                break;
+            case 'fcfs':
+                sortedTasks.sort((a, b) => {
+                    if (a.status !== b.status) {
+                        const statusOrder = { 'pending': 0, 'executing': 1, 'completed': 2 };
+                        return statusOrder[a.status] - statusOrder[b.status];
+                    }
+                    return new Date(a.created_at) - new Date(b.created_at);
+                });
+                break;
+            case 'sjf':
+                sortedTasks.sort((a, b) => {
+                    if (a.status !== b.status) {
+                        const statusOrder = { 'pending': 0, 'executing': 1, 'completed': 2 };
+                        return statusOrder[a.status] - statusOrder[b.status];
+                    }
+                    return a.duration - b.duration;
+                });
+                break;
+            case 'round_robin':
+                sortedTasks.sort((a, b) => {
+                    if (a.status !== b.status) {
+                        const statusOrder = { 'pending': 0, 'executing': 1, 'completed': 2 };
+                        return statusOrder[a.status] - statusOrder[b.status];
+                    }
+                    return new Date(a.created_at) - new Date(b.created_at);
+                });
+                break;
+            default:
+                sortedTasks.sort((a, b) => {
+                    if (a.status !== b.status) {
+                        const statusOrder = { 'pending': 0, 'executing': 1, 'completed': 2 };
+                        return statusOrder[a.status] - statusOrder[b.status];
+                    }
+                    return a.priority - b.priority;
+                });
+        }
 
         taskList.innerHTML = sortedTasks.map(task => `
             <div class="task-item card mb-2 priority-${task.priority}">
