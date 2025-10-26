@@ -2,16 +2,20 @@ import os
 import logging
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.orm import DeclarativeBase
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 # Configure logging
 logging.basicConfig(level=logging.DEBUG)
 
-class Base(DeclarativeBase):
-    pass
-
-db = SQLAlchemy(model_class=Base)
+# Try to import DeclarativeBase for newer SQLAlchemy versions
+try:
+    from sqlalchemy.orm import DeclarativeBase
+    class Base(DeclarativeBase):
+        pass
+    db = SQLAlchemy(model_class=Base)
+except ImportError:
+    # Fallback for older SQLAlchemy versions
+    db = SQLAlchemy()
 
 # Create the app
 app = Flask(__name__)

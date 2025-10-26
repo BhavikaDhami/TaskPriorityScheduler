@@ -1,7 +1,12 @@
 from app import db
 from datetime import datetime
-from sqlalchemy import Enum
 import enum
+
+# Handle different SQLAlchemy versions
+try:
+    from sqlalchemy import Enum
+except ImportError:
+    from sqlalchemy.types import Enum
 
 class TaskStatus(enum.Enum):
     PENDING = "pending"
